@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project | Alize Mantilla</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#F1EADA',
+        koiGold: '#E8941C',
+        koiOrange: '#ED5A27',
+        burntOrange: '#C0401A',
+        pondBrown: '#2B1D14',
+      },
+      fontFamily: {
+        display: ['Lora', 'Georgia', 'serif'],
+        body: ['Montserrat', 'sans-serif'],
+      }
+    }
+  }
+}
+</script>
+<style>
+  body {
+    background: #F1EADA;
+    color: #2B1D14;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+  }
+</style>
+</head>
+<body>
+<header class="px-4 pt-4 flex justify-center">
+  <nav class="bg-koiOrange text-cream px-5 py-2.5 rounded-full border-2 border-koiGold/40 flex items-center justify-between w-full max-w-3xl font-body text-sm font-semibold">
+    <a href="index.html#projects" class="hover:text-koiGold transition-colors">&larr; All projects</a>
+    <a href="index.html#contact" class="hover:text-koiGold transition-colors">Contact</a>
+  </nav>
+</header>
+
+<main id="app" class="max-w-4xl mx-auto px-4 py-16"></main>
+
+<footer class="text-center text-xs text-pondBrown/65 pb-10">&copy; 2026 Alize Mantilla</footer>
+
+<script>
+const projects = {
+  photography: {
+    title: 'Event & Portrait',
+    type: 'Photography',
+    year: '2020 – Present',
+    role: 'Photographer and photo editor',
+    tools: ['Lightroom', 'Photoshop'],
+    summary: 'Action shots and portraits for campus events, activities, and clubs.',
+    challenge: 'Fast-moving events with mixed lighting, where the shot only happens once.',
+    process: 'Shoot for composition and movement, cull quickly, then edit for consistent color and tone in Lightroom. Photoshop handles final retouching.',
+    result: 'A steady library of event and portrait work used across campus.',
+    images: ['images/photography-1.jpg', 'images/photography-2.jpg', 'images/photography-3.jpg', 'images/photography-4.jpg'],
+    link: 'https://www.behance.net/alizemantill'
+  },
+  web: {
+    title: 'Website Practice and Mockup',
+    type: 'Web Design',
+    year: '2026',
+    role: 'Designer and front-end developer',
+    tools: ['HTML5', 'CSS3', 'Tailwind CSS', 'Dreamweaver'],
+    summary: 'A single-page layout built with HTML5, CSS3, and interactive widgets.',
+    challenge: 'Turn a visual concept into a responsive page that keeps the design intact on phones.',
+    process: 'Wireframe first, then build the layout, then test across screen sizes.',
+    result: 'A working responsive layout and the foundation for this portfolio.',
+    images: ['images/web-1.jpg', 'images/web-2.jpg', 'images/web-3.jpg'],
+    link: 'https://alize-afk.github.io/AMPB-2026/AM-Website/'
+  },
+  koi: {
+    title: 'Koi Pond Cutout Collection',
+    type: 'Print & Illustration',
+    year: '2025',
+    role: 'Paper artist',
+    tools: ['Paper cutting'],
+    summary: 'Tactile paper cutting inspired by pond motifs and negative space.',
+    challenge: 'Keep a clean, balanced sense of movement and negative space across positive and inverted paper cutouts.',
+    process: 'Cut and layer paper by hand, then rebuild them to different yet similar organic edges.',
+    result: 'Two piece koi collection came to be.',
+    images: [
+      'images/dark koi fish pattern.jpg',
+      'images/light koi fish pattern.jpg',
+      'images/both koi fish pattern.jpg'
+    ],
+    link: 'https://www.behance.net/alizemantill'
+  },
+  polyart: {
+    title: 'Low Poly Art Collection',
+    type: 'Illustration',
+    year: '2025',
+    role: 'Illustrator',
+    tools: ['Illustrator'],
+    summary: 'Geometric art built from a mesh of connected triangles over a reference image.',
+    challenge: 'Choose enough triangles to keep the subject recognizable without losing the faceted style.',
+    process: 'Trace a mesh over the reference, then sample color for each triangle.',
+    result: 'A set of low poly pieces with a clear, graphic look.',
+    images: [
+      'images/Artboard 1.jpg',
+      'images/vector.jpg'
+    ],
+    link: 'https://www.behance.net/alizemantill'
+  },
+  morikami: {
+    title: 'Morikami Museum',
+    type: 'Editorial & Print',
+    year: '2026 · In Process',
+    role: 'Editorial designer & illustrator',
+    tools: ['Photoshop', 'Editor', 'Illustrator'],
+    summary: 'Editorial layout and visual concept in process for Morikami Museum.',
+    challenge: 'Balance structured editorial hierarchy and clear visitor readability with expressive artwork.',
+    process: 'Currently in process: developing layout structure, editing visual assets in Photoshop, and refining supporting artwork in Illustrator.',
+    result: 'In progress — layout and visual system actively being refined.',
+    images: ['images/morikami-1.jpg', 'images/morikami-2.jpg'],
+    link: 'https://www.behance.net/alizemantill'
+  },
+  hazelclover: {
+    title: 'Hazel Clover',
+    type: 'Packaging & Illustration',
+    year: '2026',
+    role: 'Illustrator & packaging designer',
+    tools: ['Illustrator'],
+    summary: 'A botanical tea line in glass bottles, with a six-pack carrier for each flavor. Every flavor has its own deep color, softened by a lighter partner.',
+    challenge: 'Give three flavors (Twilight Pea Flower, Roasted Spiced Honey, and Pomegranate Blossom) their own look while keeping one recognizable brand, with a clear nutrition panel on every label.',
+    process: 'Each flavor pairs one dark tone with one soft tone, and white carries the Hazel Clover logo across all three. Hand-drawn botanical shapes, stars, and petals became each flavor\'s pattern, set in Lucida Bright for names and descriptions and Roboto for the nutrition panel. The same system runs from the flat label to the bottle neck band to the six-pack carrier.',
+    result: 'A cohesive three-flavor packaging system: labels, bottle bands, and six-pack carriers that read as one family.',
+    images: [
+      'images/hazel-clover-1.jpg',
+      'images/hazel-clover-2.jpg',
+      'images/hazel-clover-3.jpg',
+      'images/hazel-clover-4.jpg',
+      'images/hazel-clover-5.jpg',
+      'images/hazel-clover-6.jpg',
+      'images/hazel-clover-7.jpg',
+      'images/hazel-clover-8.jpg'
+    ],
+    link: 'https://www.behance.net/alizemantill'
+  },
+  halo: {
+    title: 'Halo App',
+    type: 'UI/UX & Brand Identity',
+    year: '2026',
+    role: 'UI/UX, visual & brand designer',
+    tools: ['Wireframes', 'Visual Design', 'Branding & Marketing'],
+    summary: 'App concept combining user wireframes, visual interface design, and brand marketing.',
+    challenge: 'Make key flows intuitive and clear while establishing a recognizable brand look and feel.',
+    process: 'Mapped out user wireframes first, then built the visual design system and branding/marketing assets.',
+    result: 'A structured app concept spanning wireframes, UI visuals, and brand presentation.',
+    images: ['images/halo-1.jpg', 'images/halo-2.jpg'],
+    link: 'https://www.behance.net/alizemantill'
+  },
+  typeposter: {
+    title: 'Experimental Type Poster',
+    type: 'Typography & Print',
+    year: '2026',
+    role: 'Graphic & typographic designer',
+    tools: ['Illustrator', 'InDesign'],
+    summary: 'An experimental poster exploring expressive letterforms, scale, rhythm, and tactile print composition.',
+    challenge: 'Push typographic form and hierarchy beyond conventional grid rules while keeping the poster legible and visually anchored.',
+    process: 'Experimented with custom type treatments, layering, and spatial tension in Illustrator and InDesign to build visual movement.',
+    result: 'A bold typographic poster balancing experimental form with cohesive print structure.',
+    images: ['images/type-poster-1.jpg', 'images/type-poster-2.jpg'],
+    link: 'https://www.behance.net/alizemantill'
+  }
+};
+
+const keys = Object.keys(projects);
+const id = new URLSearchParams(location.search).get('p');
+const p = projects[id];
+const app = document.getElementById('app');
+
+if (!p) {
+  app.innerHTML = '<h1 class="font-display text-5xl font-bold">Project not found</h1><p class="mt-4"><a class="text-koiOrange hover:text-burntOrange font-semibold underline" href="index.html#projects">Back to all projects</a></p>';
+} else {
+  document.title = p.title + ' | Alize Mantilla';
+  const i = keys.indexOf(id);
+  const prev = keys[(i + keys.length - 1) % keys.length];
+  const next = keys[(i + 1) % keys.length];
+  const fallbackHTML = `<div class='h-64 bg-koiGold/20 border-2 border-koiGold/40 rounded-2xl flex items-center justify-center font-display font-bold text-burntOrange'>Add photo</div>`;
+
+  app.innerHTML = `
+    <p class="font-body text-xs font-bold uppercase tracking-widest text-burntOrange">${p.type} &middot; ${p.year}</p>
+    <h1 class="font-display text-4xl sm:text-6xl font-bold mt-2 mb-4 text-pondBrown">${p.title}</h1>
+    <p class="text-base sm:text-lg text-pondBrown/85 max-w-2xl leading-relaxed">${p.summary}</p>
+
+    <dl class="grid sm:grid-cols-3 gap-4 my-10 bg-koiGold/15 border-2 border-koiGold/40 rounded-3xl p-6">
+      <div><dt class="font-body text-xs font-bold uppercase tracking-wider text-burntOrange">Role</dt><dd class="font-semibold mt-1">${p.role}</dd></div>
+      <div><dt class="font-body text-xs font-bold uppercase tracking-wider text-burntOrange">Tools</dt><dd class="font-semibold mt-1">${p.tools.join(', ')}</dd></div>
+      <div><dt class="font-body text-xs font-bold uppercase tracking-wider text-burntOrange">Year</dt><dd class="font-semibold mt-1">${p.year}</dd></div>
+    </dl>
+
+    <section class="grid sm:grid-cols-3 gap-8 mb-12">
+      <div><h2 class="font-display text-2xl font-bold mb-2 text-pondBrown">The challenge</h2><p class="text-pondBrown/80 text-sm leading-relaxed">${p.challenge}</p></div>
+      <div><h2 class="font-display text-2xl font-bold mb-2 text-pondBrown">The process</h2><p class="text-pondBrown/80 text-sm leading-relaxed">${p.process}</p></div>
+      <div><h2 class="font-display text-2xl font-bold mb-2 text-pondBrown">The result</h2><p class="text-pondBrown/80 text-sm leading-relaxed">${p.result}</p></div>
+    </section>
+
+    <section class="grid sm:grid-cols-2 gap-4 mb-12">
+      ${p.images.map((src, n) => `<img src="${src}" alt="${p.title} image ${n + 1}" loading="lazy" class="w-full rounded-2xl border-2 border-koiGold/35 object-cover ${n === 0 && p.images.length > 2 ? 'sm:col-span-2' : ''}" onerror="this.outerHTML=\`${fallbackHTML}\`">`).join('')}
+    </section>
+
+    <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="inline-block bg-koiOrange hover:bg-burntOrange text-cream font-body text-sm font-bold px-8 py-3.5 rounded-full shadow-md transition-colors">See more on ${p.link.includes('behance') ? 'Behance' : 'the live site'}</a>
+
+    <nav class="flex justify-between mt-16 pt-6 border-t-2 border-koiGold/40 font-body text-sm font-semibold">
+      <a class="hover:text-koiOrange transition-colors" href="project.html?p=${prev}">&larr; ${projects[prev].title}</a>
+      <a class="hover:text-koiOrange transition-colors text-right" href="project.html?p=${next}">${projects[next].title} &rarr;</a>
+    </nav>`;
+}
+</script>
+<script src="koi.js" defer></script>
+</body>
+</html>
